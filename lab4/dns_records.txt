@@ -1,0 +1,14 @@
+# DNS Records File
+# Формат: domain=ip_address
+# Строки, начинающиеся с '#', игнорируются
+
+yandex.ru=5.255.255.60
+google.com=142.250.185.46
+google.ru=142.250.185.46
+vk.com=87.240.132.67
+mail.ru=217.69.139.200
+github.com=140.82.121.4
+stackoverflow.com=151.101.65.69
+habr.com=178.248.237.68
+ya.ru=5.255.255.60
+wikipedia.org=91.198.174.192

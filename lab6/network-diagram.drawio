@@ -1,0 +1,105 @@
+<mxfile host="app.diagrams.net" type="device">
+  <diagram name="L1 - Физическая" id="layer-l1">
+    <mxGraphModel dx="1100" dy="760" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="l1-inet" value="ISP / Интернет" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="340" y="40" width="170" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="l1-fw" value="Межсетевой экран (Firewall/UTM)&#10;10.0.0.1/16" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="320" y="140" width="210" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="l1-core" value="Ядро сети&#10;Core Switch L3 (SW-CORE-01)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="310" y="250" width="230" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="l1-sw1" value="SW-FLOOR1&#10;L2, 48 портов&#10;Этаж 1 (офисы)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="100" y="390" width="180" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="l1-swsrv" value="SW-SERVERS&#10;L2, 24 порта&#10;Серверная" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="335" y="390" width="180" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="l1-sw2" value="SW-FLOOR2&#10;L2, 24 порта&#10;Этаж 2 (разработка, IT)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="570" y="390" width="180" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="l1-pc1" value="ПК офисов&#10;+ AP-DIR (Wi-Fi)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="110" y="540" width="160" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="l1-srv" value="Серверы (5 шт.)&#10;файловый, VCS, сборка,&#10;web, почта" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="345" y="540" width="160" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="l1-pc2" value="ПК разработки/тест/IT&#10;+ AP-DEV, AP-QA (Wi-Fi)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="580" y="540" width="160" height="55" as="geometry" />
+        </mxCell>
+
+        <mxCell id="l1-e1" style="endArrow=none;html=1;" edge="1" parent="1" source="l1-inet" target="l1-fw"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="l1-e2" value="1 Gbps" style="endArrow=none;html=1;fontSize=10;" edge="1" parent="1" source="l1-fw" target="l1-core"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="l1-e3" value="1 Gbps" style="endArrow=none;html=1;fontSize=10;" edge="1" parent="1" source="l1-core" target="l1-sw1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="l1-e4" value="1 Gbps" style="endArrow=none;html=1;fontSize=10;" edge="1" parent="1" source="l1-core" target="l1-swsrv"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="l1-e5" value="1 Gbps" style="endArrow=none;html=1;fontSize=10;" edge="1" parent="1" source="l1-core" target="l1-sw2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="l1-e6" style="endArrow=none;html=1;" edge="1" parent="1" source="l1-sw1" target="l1-pc1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="l1-e7" style="endArrow=none;html=1;" edge="1" parent="1" source="l1-swsrv" target="l1-srv"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="l1-e8" style="endArrow=none;html=1;" edge="1" parent="1" source="l1-sw2" target="l1-pc2"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <diagram name="L2 - Канальный (VLAN)" id="layer-l2">
+    <mxGraphModel dx="1100" dy="760" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="900" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="l2-core" value="SW-CORE-01&#10;VLAN 10,20,30,40,50,60,70,80,90,99,100,200&#10;Trunk-порты ко всем коммутаторам" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="280" y="40" width="350" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="l2-sw1" value="SW-FLOOR1 (этаж 1, офисы)&#10;&#10;Ge1-4   -&gt; VLAN 10 (директорат)&#10;Ge5-8   -&gt; VLAN 20 (бухгалтерия)&#10;Ge9-10  -&gt; VLAN 50 (план.-фин.)&#10;Ge11    -&gt; VLAN 60 (юристы)&#10;Ge12    -&gt; VLAN 70 (кадры)&#10;Ge22    -&gt; Trunk на AP-DIR" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;align=left;spacingLeft=10;verticalAlign=top;spacingTop=8" vertex="1" parent="1">
+          <mxGeometry x="40" y="190" width="270" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="l2-sw2" value="SW-FLOOR2 (этаж 2, разработка/IT)&#10;&#10;Ge1-12  -&gt; VLAN 30 (разработка)&#10;Ge13-15 -&gt; VLAN 40 (тестирование)&#10;Ge16-17 -&gt; VLAN 90 (IT-кабинет)&#10;Ge22-23 -&gt; Trunk на AP-DEV, AP-QA&#10;Ge24    -&gt; Trunk на SW-SERVERS" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;align=left;spacingLeft=10;verticalAlign=top;spacingTop=8" vertex="1" parent="1">
+          <mxGeometry x="560" y="190" width="290" height="180" as="geometry" />
+        </mxCell>
+
+        <mxCell id="l2-swsrv" value="SW-SERVERS (серверная, все порты VLAN 80)&#10;&#10;Ge1 -&gt; 10.0.80.10  файловый сервер&#10;Ge2 -&gt; 10.0.80.11  сервер контроля версий&#10;Ge3 -&gt; 10.0.80.12  сервер сборки&#10;Ge4 -&gt; 10.0.80.13  Web-сервер&#10;Ge5 -&gt; 10.0.80.14  почтовый сервер" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;align=left;spacingLeft=10;verticalAlign=top;spacingTop=8" vertex="1" parent="1">
+          <mxGeometry x="300" y="440" width="310" height="170" as="geometry" />
+        </mxCell>
+
+        <mxCell id="l2-e1" value="Trunk (все VLAN)" style="endArrow=none;html=1;fontSize=10;" edge="1" parent="1" source="l2-core" target="l2-sw1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="l2-e2" value="Trunk (все VLAN)" style="endArrow=none;html=1;fontSize=10;" edge="1" parent="1" source="l2-core" target="l2-sw2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="l2-e3" value="Trunk (VLAN 80)" style="endArrow=none;html=1;fontSize=10;" edge="1" parent="1" source="l2-sw2" target="l2-swsrv"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <diagram name="L3 - Сетевой (IP)" id="layer-l3">
+    <mxGraphModel dx="1100" dy="760" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="l3-inet" value="Интернет" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="360" y="40" width="130" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="l3-fw" value="Firewall / UTM&#10;Публичный IP, NAT -&gt; 10.0.0.0/8" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="300" y="130" width="250" height="55" as="geometry" />
+        </mxCell>
+
+        <mxCell id="l3-core" value="SW-CORE-01 (L3) — маршрутизация между VLAN&#10;&#10;VLAN 10:  10.0.10.1/24      VLAN 70:  10.0.70.1/24&#10;VLAN 20:  10.0.20.1/24      VLAN 80:  10.0.80.1/24&#10;VLAN 30:  10.0.30.1/24      VLAN 90:  10.0.90.1/24&#10;VLAN 40:  10.0.40.1/24      VLAN 100: 10.0.100.1/24&#10;VLAN 50:  10.0.50.1/24      VLAN 200: 10.0.200.1/24&#10;VLAN 60:  10.0.60.1/24" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;align=left;spacingLeft=12;verticalAlign=top;spacingTop=10;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="190" y="230" width="470" height="200" as="geometry" />
+        </mxCell>
+
+        <mxCell id="l3-acl" value="ACL-политики&#10;&#10;Любой VLAN -&gt; VLAN 80 : разрешён доступ к сервисам (80,443,22,445)&#10;VLAN 20 (бухгалтерия) вне VLAN 80 : запрещён&#10;VLAN 200 (гости) -&gt; внутренние VLAN : запрещён&#10;VLAN 200 (гости) -&gt; интернет : разрешён&#10;VLAN 99 (управление) -&gt; любой VLAN : разрешён" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;align=left;spacingLeft=12;verticalAlign=top;spacingTop=10" vertex="1" parent="1">
+          <mxGeometry x="160" y="470" width="530" height="160" as="geometry" />
+        </mxCell>
+
+        <mxCell id="l3-e1" style="endArrow=none;html=1;" edge="1" parent="1" source="l3-inet" target="l3-fw"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="l3-e2" style="endArrow=none;html=1;" edge="1" parent="1" source="l3-fw" target="l3-core"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="l3-e3" style="endArrow=none;html=1;dashed=1;" edge="1" parent="1" source="l3-core" target="l3-acl"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
